@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartSpace & Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#101b33" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233a55d6'/%3E%3Cstop offset='1' stop-color='%230f9d8e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 46V26l16-12 16 12v20z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M27 46V34h10v12' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- splash -->
+  <div class="splash" aria-hidden="true"><span class="logo">▦</span><b>SmartSpace &amp; Flow</b><i></i></div>
+
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-deco" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <div class="bg-grid"></div>
+    <svg class="bg-plan" viewBox="0 0 760 500">
+      <rect style="--i:0" pathLength="1" x="40" y="40" width="680" height="400"/>
+      <path style="--i:1" pathLength="1" d="M300 40V440"/>
+      <path style="--i:2" pathLength="1" d="M40 250H470"/>
+      <path style="--i:3" pathLength="1" d="M470 160V440"/>
+      <path style="--i:4" pathLength="1" d="M470 160H720"/>
+      <path style="--i:5" pathLength="1" d="M300 100H340A40 40 0 0 1 300 140"/>
+      <path style="--i:6" pathLength="1" d="M120 250V210A40 40 0 0 1 160 250"/>
+      <path style="--i:7" pathLength="1" d="M470 300H510A40 40 0 0 1 470 340"/>
+      <path style="--i:8" pathLength="1" d="M560 160V120A40 40 0 0 1 600 160"/>
+      <path style="--i:9" pathLength="1" d="M170 440V480A40 40 0 0 0 210 440"/>
+      <path style="--i:10" pathLength="1" d="M110 34H190M110 46H190"/>
+      <path style="--i:11" pathLength="1" d="M380 34H460M380 46H460"/>
+      <rect style="--i:12" pathLength="1" x="70" y="70" width="130" height="46" rx="10"/>
+      <circle style="--i:13" pathLength="1" cx="150" cy="190" r="22"/>
+      <rect style="--i:14" pathLength="1" x="340" y="70" width="110" height="120" rx="8"/>
+      <rect style="--i:15" pathLength="1" x="352" y="82" width="40" height="24" rx="6"/>
+      <rect style="--i:16" pathLength="1" x="398" y="82" width="40" height="24" rx="6"/>
+      <rect style="--i:17" pathLength="1" x="500" y="180" width="200" height="36"/>
+      <rect style="--i:18" pathLength="1" x="540" y="290" width="120" height="50" rx="6"/>
+      <rect style="--i:19" pathLength="1" x="70" y="300" width="110" height="48" rx="14"/>
+      <circle style="--i:20" pathLength="1" cx="240" cy="330" r="14"/>
+      <rect style="--i:21" pathLength="1" x="560" y="50" width="100" height="90"/>
+      <path style="--i:22" pathLength="1" d="M560 65H660M560 80H660M560 95H660M560 110H660M560 125H660"/>
+      <path style="--i:23" pathLength="1" d="M40 474H720M40 464V484M720 464V484"/>
+      <path style="--i:24" pathLength="1" d="M752 40V440M742 40H762M742 440H762"/>
+    </svg>
+    <div class="bg-grain"></div>
+  </div>
+  <div id="scrollBar" class="scroll-bar" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▦</span>
+      <div>
+        <h1>SmartSpace &amp; Flow</h1>
+        <small data-i18n="tagline"></small>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="user-chip" id="userChip" hidden>
+        <span id="userName"></span>
+        <button class="btn-link" id="btnEditHouse" data-i18n="editHouse"></button>
+        <button class="btn-link" id="btnLogout" data-i18n="logout"></button>
+      </div>
+      <!-- Global language switcher (top-right) -->
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="az">AZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ AUTH ============ -->
+  <section id="authView" class="view hero">
+    <div class="quote-block">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote class="quote-text" data-i18n="quoteText"></blockquote>
+      <p class="quote-sub" data-i18n="quoteSub"></p>
+      <ul class="hero-feats">
+        <li style="--i:0"><span aria-hidden="true">📐</span><b data-i18n="heroF1"></b></li>
+        <li style="--i:1"><span aria-hidden="true">💰</span><b data-i18n="heroF2"></b></li>
+        <li style="--i:2"><span aria-hidden="true">✨</span><b data-i18n="heroF3"></b></li>
+      </ul>
+    </div>
+
+    <div class="card auth-card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" data-i18n="tabLogin"></button>
+        <button id="tabRegister" class="tab" data-i18n="tabRegister"></button>
+      </div>
+      <h2 id="authTitle" data-i18n="authWelcomeLogin"></h2>
+      <form id="authForm" novalidate>
+        <label id="nameGroup" hidden>
+          <span data-i18n="name"></span>
+          <input type="text" id="authName" autocomplete="name" />
+        </label>
+        <label>
+          <span data-i18n="email"></span>
+          <input type="email" id="authEmail" autocomplete="email" />
+        </label>
+        <label>
+          <span data-i18n="password"></span>
+          <input type="password" id="authPass" autocomplete="current-password" />
+          <small class="hint" data-i18n="passHint"></small>
+        </label>
+        <p class="form-msg" id="authMsg" role="alert"></p>
+        <button type="submit" class="btn primary block" id="authSubmit"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ HOUSE SETUP ============ -->
+  <section id="setupView" class="view center" hidden>
+    <div class="card setup-card">
+      <h2 data-i18n="setupTitle"></h2>
+      <p class="muted" data-i18n="setupDesc"></p>
+      <form id="setupForm" novalidate>
+        <div class="row3">
+          <label>
+            <span data-i18n="floors"></span>
+            <input type="number" id="setFloors" min="1" max="5" value="2" />
+          </label>
+          <label>
+            <span data-i18n="roomsTotal"></span>
+            <input type="number" id="setRooms" min="1" max="60" value="6" />
+          </label>
+          <label>
+            <span data-i18n="area"></span>
+            <input type="number" id="setArea" min="1" step="0.1" value="120" />
+          </label>
+        </div>
+        <label>
+          <span><span data-i18n="budgetLimit"></span> <em class="muted" data-i18n="optional"></em></span>
+          <input type="number" id="setBudget" min="0" step="1" placeholder="0" />
+        </label>
+
+        <div class="rooms-editor">
+          <div class="re-head">
+            <h3 data-i18n="roomsByFloor"></h3>
+            <button type="button" class="btn ghost mini" id="btnAutoRooms" data-i18n="autoRooms"></button>
+          </div>
+          <p class="muted small" data-i18n="roomsHint"></p>
+          <div id="floorEditors"></div>
+          <div class="re-summary" id="setupSummary"></div>
+        </div>
+
+        <p class="form-msg" id="setupMsg" role="alert"></p>
+        <div class="btn-row">
+          <button type="submit" class="btn primary grow" data-i18n="createHouse"></button>
+          <button type="button" class="btn" id="btnSetupCancel" data-i18n="cancel" hidden></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <main id="dashView" class="view" hidden>
+
+    <!-- Rotating tip banner -->
+    <div class="ticker" id="ticker" role="button" tabindex="0">
+      <span class="ticker-ico" aria-hidden="true">💡</span>
+      <span id="tickerText"></span>
+      <span class="go" data-i18n="readMore"></span>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat"><span class="stat-label" data-i18n="totalBudget"></span><strong id="stTotal">0</strong></div>
+      <div class="stat"><span class="stat-label" data-i18n="itemsCount"></span><strong id="stItems">0</strong></div>
+      <div class="stat"><span class="stat-label" data-i18n="floors"></span><strong id="stFloors">0</strong></div>
+      <div class="stat"><span class="stat-label" data-i18n="area"></span><strong id="stArea">0</strong></div>
+      <div class="stat" id="stBudgetBox"><span class="stat-label" data-i18n="remaining"></span><strong id="stRemain">—</strong></div>
+    </section>
+
+    <!-- Two-column grid -->
+    <div class="dash-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="col">
+
+        <!-- Add product (expanded) -->
+        <section class="card" id="addCard">
+          <h2 data-i18n="addTitle"></h2>
+
+          <div class="seg add-modes" id="addModes">
+            <button type="button" class="active" data-mode="catalog" data-i18n="modeCatalog"></button>
+            <button type="button" data-mode="custom" data-i18n="modeCustom"></button>
+            <button type="button" data-mode="pack" data-i18n="modePack"></button>
+          </div>
+
+          <div class="quick-picks" id="quickPicks" hidden></div>
+
+          <div class="cat-search" id="boxSearch">
+            <input type="search" id="catSearch" data-i18n-ph="catSearchPh" autocomplete="off" />
+            <div class="cat-results" id="catResults" hidden></div>
+          </div>
+
+          <div class="row2" id="rowCat">
+            <label><span data-i18n="category"></span><select id="selCat"></select></label>
+            <label><span data-i18n="subcategory"></span><select id="selSub"></select></label>
+          </div>
+
+          <!-- catalog mode -->
+          <div id="boxCatalog">
+            <div class="row2">
+              <label><span data-i18n="brand"></span><select id="selBrand"></select></label>
+              <label><span data-i18n="sortBy"></span><select id="selSort"></select></label>
+            </div>
+            <div class="field">
+              <span data-i18n="product"></span>
+              <div class="with-star">
+                <select id="selProduct"></select>
+                <button type="button" class="star" id="btnFav" aria-label="Favorite">☆</button>
+              </div>
+            </div>
+            <div class="prod-card" id="prodCard"></div>
+          </div>
+
+          <!-- custom mode -->
+          <div id="boxCustom" hidden>
+            <div class="field"><span data-i18n="customName"></span><input type="text" id="cuName" maxlength="60" /></div>
+            <div class="row2">
+              <label><span data-i18n="customPrice"></span><input type="number" id="cuPrice" min="0" step="0.01" /></label>
+              <label><span data-i18n="customBrand"></span><input type="text" id="cuStore" maxlength="40" /></label>
+            </div>
+          </div>
+
+          <!-- ready sets mode -->
+          <div id="boxPack" hidden>
+            <label><span data-i18n="packSelect"></span><select id="selPack"></select></label>
+            <ul class="pack-list" id="packList"></ul>
+          </div>
+
+          <!-- where to add -->
+          <div class="row3">
+            <label><span data-i18n="floor"></span><select id="selFloor"></select></label>
+            <label><span data-i18n="room"></span><select id="selRoom"></select></label>
+            <label id="scopeWrap"><span data-i18n="scope"></span><select id="selScope"></select></label>
+          </div>
+
+          <!-- item options -->
+          <div id="itemOpts">
+            <div class="opts-grid">
+              <div class="field">
+                <span data-i18n="qty"></span>
+                <div class="stepper">
+                  <button type="button" id="qtyMinus" aria-label="-">−</button>
+                  <input type="number" id="inQty" min="1" max="999" value="1" />
+                  <button type="button" id="qtyPlus" aria-label="+">+</button>
+                </div>
+              </div>
+              <label><span data-i18n="lblDiscount"></span><input type="number" id="inDisc" min="0" max="90" step="1" value="0" /></label>
+              <label><span data-i18n="lblExtra"></span><input type="number" id="inExtra" min="0" step="0.5" value="0" /></label>
+            </div>
+            <div class="row2">
+              <label><span data-i18n="lblStatus"></span><select id="selStatus"></select></label>
+              <label><span data-i18n="lblNote"></span><input type="text" id="inNote" maxlength="80" data-i18n-ph="notePh" /></label>
+            </div>
+            <label class="check"><input type="checkbox" id="chkVat" /><span data-i18n="lblVat"></span></label>
+          </div>
+
+          <div class="price-box">
+            <div class="price-lines" id="priceLines"></div>
+            <div class="price-total"><span data-i18n="priceTotal"></span><strong id="pricePreview">0 ₼</strong></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" id="btnAdd" data-i18n="addBtn"></button>
+            <button class="btn ghost" id="btnQueue" data-i18n="queueBtn"></button>
+          </div>
+        </section>
+
+        <!-- Smart control & search -->
+        <section class="card">
+          <h2 data-i18n="smartTitle"></h2>
+
+          <div class="search-row">
+            <input type="text" id="inSearch" data-i18n-ph="searchPh" />
+            <button class="btn primary" id="btnSearch" data-i18n="searchBtn"></button>
+          </div>
+          <p class="muted small" id="searchInfo"></p>
+
+          <div class="btn-row wrap">
+            <button class="btn" id="btnSort" data-i18n="sortBtn"></button>
+            <button class="btn" id="btnUndo" data-i18n="undo"></button>
+            <button class="btn" id="btnRedo" data-i18n="redo"></button>
+            <button class="btn accent" id="btnSmart" data-i18n="smartBtn"></button>
+          </div>
+
+          <div id="smartOut" class="smart-out" hidden></div>
+
+          <hr />
+          <h3 data-i18n="graphTitle"></h3>
+          <div class="btn-row wrap">
+            <label class="inline"><span data-i18n="startRoom"></span><select id="startRoom"></select></label>
+            <button class="btn" id="btnBFS" data-i18n="bfs"></button>
+            <button class="btn" id="btnDFS" data-i18n="dfs"></button>
+          </div>
+          <div id="traceOut" class="trace"></div>
+
+          <hr />
+          <h3 data-i18n="queueTitle"></h3>
+          <ol id="queueList" class="queue-list"></ol>
+          <div class="btn-row wrap">
+            <button class="btn" id="btnConfirmNext" data-i18n="confirmNext"></button>
+            <button class="btn ghost" id="btnProcessAll" data-i18n="processAll"></button>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col">
+        <!-- Tips -->
+        <section class="card">
+          <h2 data-i18n="tipsTitle"></h2>
+          <p class="muted" data-i18n="tipsSub"></p>
+          <div class="tips-grid" id="tipsGrid"></div>
+        </section>
+
+        <!-- History (Linked List) -->
+        <section class="card">
+          <h2 data-i18n="historyTitle"></h2>
+          <p class="muted small" data-i18n="historyHint"></p>
+          <ul id="historyList" class="history"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ FLOOR PLAN ============ -->
+    <section class="card full" id="planCard">
+      <div class="plan-head">
+        <h2 data-i18n="planTitle"></h2>
+        <div class="plan-tools">
+          <div class="seg" id="planFloorTabs"></div>
+          <div class="seg">
+            <button type="button" id="btnPlan2d" data-i18n="view2d"></button>
+            <button type="button" id="btnPlan3d" data-i18n="view3d"></button>
+          </div>
+          <button type="button" class="btn" id="btnPlanReset" data-i18n="planReset"></button>
+        </div>
+      </div>
+      <p class="muted small" data-i18n="planSub"></p>
+      <div class="plan-stage" id="planStage"></div>
+      <div class="plan-legend" id="planLegend"></div>
+    </section>
+
+    <!-- Visual floor modeling (full width) -->
+    <section class="card full">
+      <div class="plan-head">
+        <h2 data-i18n="floorsTitle"></h2>
+        <button type="button" class="btn" id="btnEditRooms" data-i18n="editRooms"></button>
+      </div>
+      <div id="floorsWrap"></div>
+    </section>
+
+    <!-- Table (full width) -->
+    <section class="card full">
+      <h2 data-i18n="tableTitle"></h2>
+      <div class="table-wrap">
+        <table id="itemsTable">
+          <thead>
+            <tr>
+              <th data-i18n="th_no"></th>
+              <th data-i18n="th_name"></th>
+              <th data-i18n="th_cat"></th>
+              <th data-i18n="th_store"></th>
+              <th data-i18n="th_loc"></th>
+              <th class="num" data-i18n="th_price"></th>
+              <th class="num" data-i18n="th_qty"></th>
+              <th class="num" data-i18n="th_total"></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="7" class="num"><strong data-i18n="totalBudget"></strong></td>
+              <td class="num"><strong id="tblTotal">0 ₼</strong></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FULL-SCREEN TIP MODAL ============ -->
+  <div id="tipModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-hero">
+      <img id="modalImg" alt="" />
+      <p id="modalCaption" class="modal-caption"></p>
+    </div>
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText" class="modal-text"></p>
+
+      <div id="modalSections" class="detail-grid"></div>
+
+      <h3 data-i18n="galleryTitle"></h3>
+      <div id="modalGallery" class="gallery"></div>
+
+      <h3 data-i18n="recTitle"></h3>
+      <ul id="modalList" class="rec-list"></ul>
+      <button class="btn primary" id="modalBack" data-i18n="close"></button>
+    </div>
+  </div>
+
+  <!-- ============ AI CONSULTANT ============ -->
+  <button id="chatFab" class="chat-fab" type="button" aria-label="AI consultant">
+    <span aria-hidden="true">💬</span><b data-i18n="consultFab"></b>
+  </button>
+
+  <section id="chatPanel" class="chat-panel" hidden aria-label="AI consultant">
+    <header class="chat-head">
+      <div class="chat-avatar" aria-hidden="true">AI</div>
+      <div class="chat-title">
+        <strong data-i18n="consultTitle"></strong>
+        <small data-i18n="consultSub"></small>
+      </div>
+      <button id="chatClose" class="chat-x" type="button" aria-label="Close">×</button>
+    </header>
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <div id="chatChips" class="chat-chips"></div>
+    <form id="chatForm" class="chat-form" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="400" data-i18n-ph="consultPh" />
+      <button class="btn primary" type="submit" data-i18n="consultSend"></button>
+    </form>
+  </section>
+
+  <!-- Dynamic scroll helpers -->
+  <nav id="secNav" class="sec-nav" aria-label="Sections"></nav>
+  <button id="toTop" class="to-top" type="button" aria-label="Back to top">↑</button>
+  <div id="quickBar" class="quickbar" role="toolbar" aria-label="Quick actions">
+    <button type="button" data-q="add"><span aria-hidden="true">➕</span><b data-i18n="quickAdd"></b></button>
+    <button type="button" data-q="search"><span aria-hidden="true">🔎</span><b data-i18n="searchBtn"></b></button>
+    <button type="button" data-q="undo"><span aria-hidden="true">↶</span><b data-i18n="undo"></b></button>
+    <button type="button" data-q="redo"><span aria-hidden="true">↷</span><b data-i18n="redo"></b></button>
+    <button type="button" data-q="smart" class="hot"><span aria-hidden="true">✨</span><b data-i18n="smartBtn"></b></button>
+  </div>
+
+  <div id="toast" class="toast-wrap" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
